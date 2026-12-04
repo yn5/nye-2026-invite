@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Een nieuw jaar — Huize Riad-Okhuijsen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #eee7d8;
+    --ink: #2a1a17;
+    --red: #8c1d1f;
+    --faint: #9a8d7c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--paper); }
+  body {
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: "EB Garamond", Garamond, "Times New Roman", serif;
+    font-size: clamp(18px, 1.15vw + 12px, 23px);
+    line-height: 1.5;
+    font-feature-settings: "liga", "onum", "kern";
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+  }
+  /* paper grain */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    pointer-events: none;
+    opacity: .35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .28  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .sheet {
+    position: relative;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: clamp(28px, 6vw, 72px) clamp(22px, 6vw, 80px) 96px;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-variant: small-caps;
+    letter-spacing: .12em;
+    font-size: .78em;
+    color: var(--faint);
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+    padding-bottom: .9em;
+  }
+  header span:first-child { color: var(--ink); }
+
+  .poem {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 34rem);
+    column-gap: clamp(1rem, 5vw, 5rem);
+    margin-top: clamp(64px, 12vw, 150px);
+    margin-left: clamp(0px, 8vw, 120px);
+  }
+  .no {
+    font-variant: small-caps;
+    letter-spacing: .14em;
+    color: var(--red);
+    font-size: .8em;
+    text-align: right;
+    padding-top: .28em;
+  }
+  .st { margin-bottom: 2.1em; }
+  .st p { text-indent: -1.2em; padding-left: 1.2em; }
+  .st .in { padding-left: 2.6em; }
+
+  .opening p:first-child {
+    font-size: 2.35em;
+    line-height: 1.08;
+    font-style: italic;
+    letter-spacing: -.012em;
+    margin-bottom: .5em;
+    text-indent: 0; padding-left: 0;
+  }
+  .opening .hops { font-style: italic; color: var(--red); }
+  @media (min-width: 900px) { .opening p:first-child { white-space: nowrap; } }
+
+  .list p {
+    font-variant: small-caps;
+    letter-spacing: .1em;
+    color: var(--faint);
+    padding-left: 2.6em;
+  }
+  .list p.back { font-variant: normal; letter-spacing: 0; color: var(--ink); padding-left: 1.2em; }
+
+  .turn p {
+    font-style: italic;
+    font-size: 1.7em;
+    line-height: 1.15;
+    color: var(--red);
+    text-indent: 0; padding-left: 0;
+  }
+  .turn p:first-child { font-size: 1em; color: var(--ink); margin-bottom: .2em; }
+
+  .aside p {
+    font-style: italic;
+    color: var(--faint);
+    font-size: .92em;
+  }
+
+  footer {
+    margin-top: clamp(80px, 12vw, 160px);
+    margin-left: calc(clamp(0px, 8vw, 120px) + 5.5rem + clamp(1rem, 5vw, 5rem));
+    font-variant: small-caps;
+    letter-spacing: .12em;
+    font-size: .78em;
+    color: var(--faint);
+  }
+  footer .sig {
+    font-variant: normal; letter-spacing: 0;
+    font-style: italic; font-size: 1.6em; color: var(--ink);
+    display: block; margin-bottom: .4em;
+  }
+
+  @media (max-width: 640px) {
+    .poem { grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: .9rem; margin-left: 0; }
+    .no { font-size: .7em; }
+    .opening p:first-child { font-size: 1.75em; }
+    .turn p { font-size: 1.4em; }
+    footer { margin-left: 3.1rem; }
+    header span:last-child { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <span>Huize Riad-Okhuijsen</span>
+    <span>Oudejaarsavond</span>
+    <span>mmxxvi</span>
+  </header>
+
+  <main class="poem">
+    <div class="no">i</div>
+    <div class="st opening">
+      <p>Tis toch potverdikke nie waar</p>
+      <p>een blink met de ogen</p>
+      <p class="in hops">en hops!</p>
+      <p>Een nieuw jaar</p>
+    </div>
+
+    <div class="no">ii</div>
+    <div class="st">
+      <p>Een korte terugblik, weemoed en kwel</p>
+      <p>’t ging ons allemaal wat te snel</p>
+      <p>Maargoed, melancholie daargelaten</p>
+      <p>moeten we eens goed over de toekomst praten</p>
+    </div>
+
+    <div class="no">iii</div>
+    <div class="st list">
+      <p class="back">Want naast energiecrisis</p>
+      <p>wereldoorlog</p>
+      <p>dood en verderf</p>
+      <p>hongersnood</p>
+      <p>nazisme</p>
+      <p class="back">is er nog iets anders wat de gemoederen bezighoudt</p>
+      <p class="back">iets wat huize Riad-Okhuijsen ernstig benauwd</p>
+    </div>
+
+    <div class="no">iv</div>
+    <div class="st">
+      <p>De wijn vloeit namelijk al een jaar minder rijk</p>
+      <p>en in alle eerlijkheid</p>
+      <p>dat veroorzaakt alleen maar gezeik</p>
+      <p>Problematisch is dit grote gebrek</p>
+      <p>Dus dachten wij</p>
+    </div>
+
+    <div class="no">v</div>
+    <div class="st turn">
+      <p>in plaats van de handdoek in de ring,</p>
+      <p>de kat op het spek!</p>
+    </div>
+
+    <div class="no">vi</div>
+    <div class="st">
+      <p>Allez, dus een avond om het roer weer eens stevig om te gooien</p>
+      <p>waarin Elsje zich weer in haar oude doen kan plooien</p>
+      <p>want laten we wel wezen</p>
+      <p>ook vóór haar zijn al prominenten herrezen</p>
+    </div>
+
+    <div class="no">vii</div>
+    <div class="st">
+      <p>en tsjonge jonge wat ging het jaar weer rap voorbij</p>
+      <p>gelukkig waren jullie er allemaal weer bij</p>
+      <p>waren we ook afgelopen jaar zij aan zij</p>
+      <p>Dus zijn jullie dit heerlijk avondje ook van de partij?</p>
+      <p class="in">(in ieder geval ter ondersteuning van mij?)</p>
+    </div>
+
+    <div class="no">viii</div>
+    <div class="st aside">
+      <p>Oh en Sef is er niet bij</p>
+    </div>
+
+    <div class="no">ix</div>
+    <div class="st">
+      <p>en iedereen neemt mee</p>
+      <p>een nader af te stemmen lekkernij</p>
+    </div>
+  </main>
+
+  <footer>
+    <span class="sig">Riad-Okhuijsen</span>
+    sufferforclimate.com
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Een nieuw jaar — Huize Riad-Okhuijsen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400;1,6..96,500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #121110;
+    --fg: #ece5d5;
+    --dim: #7d766a;
+    --wine: #b23a48;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); color: var(--fg); }
+  body {
+    font-family: "Newsreader", Georgia, serif;
+    font-size: clamp(19px, 1.2vw + 12px, 26px);
+    line-height: 1.42;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--wine); color: var(--fg); }
+
+  .corner {
+    position: fixed; z-index: 2;
+    font-family: "Newsreader", serif;
+    font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--dim);
+    mix-blend-mode: difference;
+  }
+  .tl { top: 24px; left: 28px; }
+  .tr { top: 24px; right: 28px; font-variant-numeric: tabular-nums; }
+  .bl { bottom: 24px; left: 28px; }
+  .br { bottom: 24px; right: 28px; }
+
+  section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 18vh 8vw;
+  }
+  .st { max-width: 36rem; }
+  section:nth-of-type(odd) .st { margin-left: 6vw; }
+  section:nth-of-type(even) .st { margin-left: auto; margin-right: 10vw; }
+
+  .st p {
+    opacity: 0;
+    transform: translateY(.5em);
+    filter: blur(6px);
+    transition: opacity 1.4s cubic-bezier(.2,.6,.2,1), transform 1.4s cubic-bezier(.2,.6,.2,1), filter 1.4s cubic-bezier(.2,.6,.2,1);
+  }
+  .on .st p { opacity: 1; transform: none; filter: none; }
+
+  .hero { padding-top: 0; }
+  .hero .st { max-width: none; margin-left: 4vw !important; }
+  .hero p {
+    font-family: "Bodoni Moda", serif;
+    font-style: italic;
+    font-size: clamp(46px, 7.4vw, 132px);
+    line-height: .98;
+    letter-spacing: -.02em;
+    font-variation-settings: "opsz" 96;
+  }
+  .hero p:nth-child(2) { padding-left: 1.2em; color: var(--dim); }
+  .hero p:nth-child(3) { padding-left: 3.1em; color: var(--wine); }
+  .hero p:nth-child(4) { padding-left: .4em; }
+
+  .list .ill {
+    font-size: .74em; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--dim);
+    padding-left: 2.4em;
+  }
+  .on .list .ill { opacity: .55; }
+
+  .turn .st { max-width: none; }
+  .turn p:first-child { color: var(--dim); }
+  .turn p:last-child {
+    font-family: "Bodoni Moda", serif;
+    font-style: italic; font-weight: 500;
+    font-size: clamp(54px, 10vw, 180px);
+    line-height: .95; letter-spacing: -.025em;
+    font-variation-settings: "opsz" 96;
+    margin-top: .1em;
+  }
+
+  .quiet .st { margin: 0 auto !important; text-align: center; }
+  .quiet p { font-style: italic; color: var(--dim); font-size: .85em; }
+
+  .paren { color: var(--dim); font-style: italic; }
+
+  .end .st p:last-child { font-style: italic; }
+  .end small {
+    display: block; margin-top: 4em;
+    font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .st p { opacity: 1; transform: none; filter: none; transition: none; }
+  }
+  @media (max-width: 640px) {
+    section { padding: 16vh 7vw; }
+    section .st { margin: 0 !important; }
+    .hero .st { margin-left: 0 !important; }
+    .corner { font-size: 11px; }
+    .tl, .bl { left: 18px; } .tr, .br { right: 18px; }
+    .tl, .tr { top: 16px; } .bl, .br { bottom: 16px; }
+  }
+</style>
+</head>
+<body>
+  <div class="corner tl">Riad-Okhuijsen</div>
+  <div class="corner tr"><span id="n">01</span> / 09</div>
+  <div class="corner bl">Oudejaarsavond</div>
+  <div class="corner br">sufferforclimate.com</div>
+
+  <section class="hero"><div class="st">
+    <p>Tis toch potverdikke nie waar</p>
+    <p>een blink met de ogen</p>
+    <p>en hops!</p>
+    <p>Een nieuw jaar</p>
+  </div></section>
+
+  <section><div class="st">
+    <p>Een korte terugblik, weemoed en kwel</p>
+    <p>’t ging ons allemaal wat te snel</p>
+    <p>Maargoed, melancholie daargelaten</p>
+    <p>moeten we eens goed over de toekomst praten</p>
+  </div></section>
+
+  <section class="list"><div class="st">
+    <p>Want naast energiecrisis</p>
+    <p class="ill">wereldoorlog</p>
+    <p class="ill">dood en verderf</p>
+    <p class="ill">hongersnood</p>
+    <p class="ill">nazisme</p>
+    <p>is er nog iets anders wat de gemoederen bezighoudt</p>
+    <p>iets wat huize Riad-Okhuijsen ernstig benauwd</p>
+  </div></section>
+
+  <section><div class="st">
+    <p>De wijn vloeit namelijk al een jaar minder rijk</p>
+    <p>en in alle eerlijkheid</p>
+    <p>dat veroorzaakt alleen maar gezeik</p>
+    <p>Problematisch is dit grote gebrek</p>
+    <p>Dus dachten wij</p>
+  </div></section>
+
+  <section class="turn"><div class="st">
+    <p>in plaats van de handdoek in de ring,</p>
+    <p>de kat op het spek!</p>
+  </div></section>
+
+  <section><div class="st">
+    <p>Allez, dus een avond om het roer weer eens stevig om te gooien</p>
+    <p>waarin Elsje zich weer in haar oude doen kan plooien</p>
+    <p>want laten we wel wezen</p>
+    <p>ook vóór haar zijn al prominenten herrezen</p>
+  </div></section>
+
+  <section><div class="st">
+    <p>en tsjonge jonge wat ging het jaar weer rap voorbij</p>
+    <p>gelukkig waren jullie er allemaal weer bij</p>
+    <p>waren we ook afgelopen jaar zij aan zij</p>
+    <p>Dus zijn jullie dit heerlijk avondje ook van de partij?</p>
+    <p class="paren">(in ieder geval ter ondersteuning van mij?)</p>
+  </div></section>
+
+  <section class="quiet"><div class="st">
+    <p>Oh en Sef is er niet bij</p>
+  </div></section>
+
+  <section class="end"><div class="st">
+    <p>en iedereen neemt mee</p>
+    <p>een nader af te stemmen lekkernij</p>
+  </div></section>
+
+<script>
+  const sections = [...document.querySelectorAll("section")];
+  const n = document.getElementById("n");
+  sections.forEach(s => s.querySelectorAll(".st p").forEach((p, i) => {
+    p.style.transitionDelay = (i * 0.16) + "s";
+  }));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add("on");
+        n.textContent = String(sections.indexOf(e.target) + 1).padStart(2, "0");
+      }
+    });
+  }, { threshold: 0.45 });
+  sections.forEach(s => io.observe(s));
+  requestAnimationFrame(() => sections[0].classList.add("on"));
+</script>
+</body>
+</html>

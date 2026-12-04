@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Een nieuw jaar — Huize Riad-Okhuijsen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ecebe6;
+    --fg: #111110;
+    --red: #e0301e;
+    --mid: #8b8a84;
+    --gut: clamp(14px, 2vw, 28px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); color: var(--fg); }
+  body {
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    font-variation-settings: "wdth" 100;
+    font-size: clamp(16px, .6vw + 12px, 20px);
+    line-height: 1.32;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { padding: var(--gut); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gut);
+  }
+  .meta {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    line-height: 1.45;
+  }
+  .top { border-top: 2px solid var(--fg); padding-top: 10px; }
+  .top > div:nth-child(1) { grid-column: 1 / span 3; }
+  .top > div:nth-child(2) { grid-column: 4 / span 3; }
+  .top > div:nth-child(3) { grid-column: 7 / span 3; }
+  .top > div:nth-child(4) { grid-column: 10 / span 3; text-align: right; }
+
+  h1 {
+    grid-column: 1 / -1;
+    font-weight: 800;
+    font-variation-settings: "wdth" 62;
+    font-size: clamp(64px, 15.5vw, 300px);
+    line-height: .84;
+    letter-spacing: -.035em;
+    text-transform: uppercase;
+    margin: clamp(48px, 9vw, 140px) 0 clamp(36px, 6vw, 90px);
+  }
+  h1 em { font-style: normal; color: var(--red); }
+
+  .body { align-items: start; }
+  .side {
+    grid-column: 1 / span 3;
+    position: sticky; top: var(--gut);
+  }
+  .side .big {
+    font-weight: 800;
+    font-variation-settings: "wdth" 62;
+    font-size: clamp(56px, 8vw, 140px);
+    line-height: .85;
+    letter-spacing: -.03em;
+    color: var(--red);
+    margin-bottom: 14px;
+  }
+  .text { grid-column: 5 / span 7; }
+
+  .st { border-top: 1px solid var(--fg); padding: 10px 0 2.2em; display: grid; grid-template-columns: 3.2em 1fr; }
+  .st ol { list-style: none; counter-reset: none; }
+  .st li { display: contents; }
+  .ln {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px; color: var(--mid);
+    padding-top: .45em;
+  }
+  .st .line { font-weight: 500; }
+  .strike {
+    position: relative; display: inline-block;
+    font-variation-settings: "wdth" 80; font-weight: 600; text-transform: uppercase; letter-spacing: .01em;
+  }
+  .strike::after {
+    content: ""; position: absolute; left: -2px; right: -2px; top: 52%;
+    height: 2px; background: var(--red);
+  }
+  .shout {
+    font-weight: 800;
+    font-variation-settings: "wdth" 62;
+    text-transform: uppercase;
+    font-size: clamp(44px, 7vw, 120px);
+    line-height: .86; letter-spacing: -.03em;
+    color: var(--red);
+  }
+  .small { color: var(--mid); }
+
+  footer { margin-top: clamp(60px, 10vw, 160px); border-top: 2px solid var(--fg); padding-top: 10px; }
+  footer > div:nth-child(1) { grid-column: 1 / span 6; }
+  footer > div:nth-child(2) { grid-column: 7 / span 6; text-align: right; }
+
+  @media (max-width: 760px) {
+    .top > div:nth-child(2), .top > div:nth-child(3) { display: none; }
+    .top > div:nth-child(1) { grid-column: 1 / span 6; }
+    .top > div:nth-child(4) { grid-column: 7 / span 6; }
+    .side { position: static; grid-column: 1 / -1; margin-bottom: 30px; }
+    .text { grid-column: 1 / -1; }
+    .st { grid-template-columns: 2.6em 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="grid top meta">
+    <div>Huize<br>Riad-Okhuijsen</div>
+    <div>Uitnodiging<br>Oudejaarsavond</div>
+    <div>Gedicht<br>9 strofen, 34 regels</div>
+    <div>31.12<br>2026 → 2027</div>
+  </div>
+
+  <div class="grid">
+    <h1>Tis toch pot&shy;ver&shy;dikke nie waar — en <em>hops!</em></h1>
+  </div>
+
+  <div class="grid body">
+    <aside class="side">
+      <div class="big">2027</div>
+      <p class="meta">Een blink met de ogen<br>en het is zover.</p>
+    </aside>
+
+    <main class="text" id="poem">
+      <section class="st"><span class="ln">01</span><span class="line">Tis toch potverdikke nie waar</span><span class="ln">02</span><span class="line">een blink met de ogen</span><span class="ln">03</span><span class="line">en hops!</span><span class="ln">04</span><span class="line">Een nieuw jaar</span></section>
+
+      <section class="st"><span class="ln">05</span><span class="line">Een korte terugblik, weemoed en kwel</span><span class="ln">06</span><span class="line">’t ging ons allemaal wat te snel</span><span class="ln">07</span><span class="line">Maargoed, melancholie daargelaten</span><span class="ln">08</span><span class="line">moeten we eens goed over de toekomst praten</span></section>
+
+      <section class="st"><span class="ln">09</span><span class="line">Want naast energiecrisis</span><span class="ln">10</span><span class="line"><span class="strike">wereldoorlog</span></span><span class="ln">11</span><span class="line"><span class="strike">dood en verderf</span></span><span class="ln">12</span><span class="line"><span class="strike">hongersnood</span></span><span class="ln">13</span><span class="line"><span class="strike">nazisme</span></span><span class="ln">14</span><span class="line">is er nog iets anders wat de gemoederen bezighoudt</span><span class="ln">15</span><span class="line">iets wat huize Riad-Okhuijsen ernstig benauwd</span></section>
+
+      <section class="st"><span class="ln">16</span><span class="line">De wijn vloeit namelijk al een jaar minder rijk</span><span class="ln">17</span><span class="line">en in alle eerlijkheid</span><span class="ln">18</span><span class="line">dat veroorzaakt alleen maar gezeik</span><span class="ln">19</span><span class="line">Problematisch is dit grote gebrek</span><span class="ln">20</span><span class="line">Dus dachten wij</span></section>
+
+      <section class="st"><span class="ln">21</span><span class="line">in plaats van de handdoek in de ring,</span><span class="ln">22</span><span class="line shout">de kat op het spek!</span></section>
+
+      <section class="st"><span class="ln">23</span><span class="line">Allez, dus een avond om het roer weer eens stevig om te gooien</span><span class="ln">24</span><span class="line">waarin Elsje zich weer in haar oude doen kan plooien</span><span class="ln">25</span><span class="line">want laten we wel wezen</span><span class="ln">26</span><span class="line">ook vóór haar zijn al prominenten herrezen</span></section>
+
+      <section class="st"><span class="ln">27</span><span class="line">en tsjonge jonge wat ging het jaar weer rap voorbij</span><span class="ln">28</span><span class="line">gelukkig waren jullie er allemaal weer bij</span><span class="ln">29</span><span class="line">waren we ook afgelopen jaar zij aan zij</span><span class="ln">30</span><span class="line">Dus zijn jullie dit heerlijk avondje ook van de partij?</span><span class="ln">31</span><span class="line small">(in ieder geval ter ondersteuning van mij?)</span></section>
+
+      <section class="st"><span class="ln">32</span><span class="line small">Oh en Sef is er niet bij</span></section>
+
+      <section class="st"><span class="ln">33</span><span class="line">en iedereen neemt mee</span><span class="ln">34</span><span class="line">een nader af te stemmen lekkernij</span></section>
+    </main>
+  </div>
+
+  <footer class="grid meta">
+    <div>Huize Riad-Okhuijsen</div>
+    <div>sufferforclimate.com</div>
+  </footer>
+</div>
+</body>
+</html>
