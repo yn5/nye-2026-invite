@@ -40,6 +40,7 @@ These keep mobile browsers (iOS Safari, Arc) from shifting the layout:
 
 - Sizing depends on viewport **width** only, so don't use `vh`/`dvh` or scroll-snap. Collapsing toolbars change the height while you scroll.
 - `fitAll()` sets each section's font size to fill the width, capped by `maxHeight(width)`. It reruns only when the width changes.
+- Line height is `.86` and capitals are `.80em`, so `addGaps()` (run at the end of every fit) adds top padding to individual rendered lines that need it: below a line with a comma, semicolon or bracket, and on lines with an accented capital. When that falls mid-span (a wrapped line), the span is split into block lines where the browser broke it. The amounts (`DROP`, `ACCENT`) are font metrics, so re-measure them if you change the font.
 - `paint()` syncs `<html>` `background-color` and `meta[name=theme-color]` to the section at the top of the viewport, because Safari tints its bars and overscroll areas from the page background.
 - Line reveal delays use the custom property `--d`, applied only in the `.in` rule. An inline `transition-delay` would animate font-size changes while `fitAll()` measures them.
 

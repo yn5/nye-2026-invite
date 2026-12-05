@@ -71,10 +71,8 @@
     letter-spacing: -.01em;
     font-size: 12vw; /* refined by script */
   }
-  .fit span { display: block; }
+  .fit > span, .fit .l { display: block; }
   .fit .o { font-weight: 500; }
-  /* the tight line height leaves no room for accents on capitals (VÓÓR) */
-  .fit .acc { padding-top: .12em; }
 
   .c1 { --b: #1c3bd4; --f: #f3eee3; }
   .c2 { --b: #f3eee3; --f: #1c3bd4; }
@@ -93,9 +91,9 @@
   }
 
   /* lines rise in once as each page comes into view */
-  .fit span, .lone p { transition: none; }
-  .js .fit span, .js .lone p { opacity: 0; transform: translateY(.3em); }
-  .js .in .fit span, .js .in.lone p {
+  .fit > span, .lone p { transition: none; }
+  .js .fit > span, .js .lone p { opacity: 0; transform: translateY(.3em); }
+  .js .in .fit > span, .js .in.lone p {
     opacity: 1; transform: none;
     transition-property: opacity, transform;
     transition-duration: .8s;
@@ -104,7 +102,7 @@
   }
   .js .in .fit .strike { opacity: .55; }
   @media (prefers-reduced-motion: reduce) {
-    .js .fit span, .js .lone p { opacity: 1; transform: none; transition: none; }
+    .js .fit > span, .js .lone p { opacity: 1; transform: none; transition: none; }
     .js .fit .strike { opacity: .55; }
   }
 </style>
@@ -133,7 +131,7 @@
 </section>
 
 <section class="s c1">
-  <div class="fit"><span class="o">Allez, dus een avond om het roer weer eens stevig om te gooien</span><span class="o">waarin Elsje zich weer in haar oude doen kan plooien</span><span class="o">want laten we wel wezen</span><span class="acc">ook vóór haar zijn al</span><span>prominenten herrezen</span></div>
+  <div class="fit"><span class="o">Allez, dus een avond om het roer weer eens stevig om te gooien</span><span class="o">waarin Elsje zich weer in haar oude doen kan plooien</span><span class="o">want laten we wel wezen</span><span>ook vóór haar zijn al</span><span>prominenten herrezen</span></div>
 </section>
 
 <section class="s c2">
@@ -161,6 +159,8 @@
     sections.forEach(s => {
       const el = s.querySelector(".fit");
       if (!el) return;
+      const lines = [...el.children];
+      lines.forEach(sp => { sp.dataset.t ??= sp.textContent; sp.textContent = sp.dataset.t; sp.style.paddingTop = ""; });
       const cs = getComputedStyle(s);
       const w = s.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       const h = maxHeight(w);
@@ -183,6 +183,50 @@
       } else {
         el.style.fontSize = Math.floor(lo * 10) / 10 + "px";
       }
+      addGaps(lines);
+    });
+  }
+
+  // The line height (.86em) leaves only .06em between a baseline and the capitals below, so
+  // a rendered line gets extra room when the line above has a glyph hanging below the
+  // baseline, or the line itself has an accented capital (VÓÓR). Values are Big Shoulders
+  // Display 900 metrics in em. Wrapped lines are found by measuring each word; a span that
+  // needs room mid-way is split into block lines exactly where the browser already broke it.
+  const DROP = { ",": .14, ";": .14, "(": .2, ")": .2 }, ACCENT = .16, ACCENTED = /[À-ÖØ-öø-ÿ]/;
+  const roomFor = (above, line) => Math.max(0, ...[...above].map(c => DROP[c] || 0), ACCENTED.test(line) ? ACCENT : 0);
+  function addGaps(spans) {
+    const rows = [];
+    spans.forEach(sp => {
+      const words = sp.dataset.t.split(" ");
+      sp.textContent = "";
+      words.forEach((w, i) => {
+        if (i) sp.append(" ");
+        sp.appendChild(document.createElement("span")).textContent = w;
+      });
+      let top;
+      [...sp.children].forEach((w, i) => {
+        if (i === 0 || w.offsetTop > top + 1) rows.push({ sp, start: i, text: "" });
+        top = w.offsetTop;
+        rows[rows.length - 1].text += words[i] + " ";
+      });
+    });
+    const cuts = new Map(spans.map(sp => [sp, []]));
+    rows.forEach((r, k) => {
+      const room = k ? roomFor(rows[k - 1].text, r.text) : 0;
+      if (room) cuts.get(r.sp).push({ at: r.start, room });
+    });
+    spans.forEach(sp => {
+      const words = sp.dataset.t.split(" "), c = cuts.get(sp);
+      sp.textContent = sp.dataset.t;
+      if (c[0]?.at === 0) sp.style.paddingTop = c.shift().room + "em";
+      if (!c.length) return;
+      sp.textContent = "";
+      [{ at: 0, room: 0 }, ...c].forEach((cut, j, all) => {
+        const l = sp.appendChild(document.createElement("span"));
+        l.className = "l";
+        if (cut.room) l.style.paddingTop = cut.room + "em";
+        l.textContent = words.slice(cut.at, all[j + 1]?.at).join(" ");
+      });
     });
   }
 
@@ -191,7 +235,7 @@
   addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = innerWidth; fitAll(); } });
 
   // Lines rise in as each page comes into view.
-  sections.forEach(s => s.querySelectorAll(".fit span").forEach((sp, i) => sp.style.setProperty("--d", (i * 0.06) + "s")));
+  sections.forEach(s => s.querySelectorAll(".fit > span").forEach((sp, i) => sp.style.setProperty("--d", (i * 0.06) + "s")));
   const reveal = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("in"); reveal.unobserve(e.target); }
   }), { threshold: 0.15 });
