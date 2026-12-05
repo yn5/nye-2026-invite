@@ -73,6 +73,8 @@
   }
   .fit span { display: block; }
   .fit .o { font-weight: 500; }
+  /* the tight line height leaves no room for accents on capitals (VÓÓR) */
+  .fit .acc { padding-top: .12em; }
 
   .c1 { --b: #1c3bd4; --f: #f3eee3; }
   .c2 { --b: #f3eee3; --f: #1c3bd4; }
@@ -89,8 +91,6 @@
     margin: auto;
     font-family: "Space Mono", ui-monospace, monospace; font-size: 14px;
   }
-  .end { display: flex; justify-content: flex-end; padding-top: clamp(40px, 8vw, 96px); }
-  .end span { font-family: "Space Mono", monospace; font-size: 11px; text-transform: uppercase; }
 
   /* lines rise in once as each page comes into view */
   .fit span, .lone p { transition: none; }
@@ -133,7 +133,7 @@
 </section>
 
 <section class="s c1">
-  <div class="fit"><span class="o">Allez, dus een avond om het roer weer eens stevig om te gooien</span><span class="o">waarin Elsje zich weer in haar oude doen kan plooien</span><span class="o">want laten we wel wezen</span><span>ook vóór haar zijn al</span><span>prominenten herrezen</span></div>
+  <div class="fit"><span class="o">Allez, dus een avond om het roer weer eens stevig om te gooien</span><span class="o">waarin Elsje zich weer in haar oude doen kan plooien</span><span class="o">want laten we wel wezen</span><span class="acc">ook vóór haar zijn al</span><span>prominenten herrezen</span></div>
 </section>
 
 <section class="s c2">
@@ -146,7 +146,6 @@
 
 <section class="s c4">
   <div class="fit"><span class="o">en iedereen neemt mee</span><span>een nader af</span><span>te stemmen</span><span>lekkernij</span></div>
-  <div class="end"><span>sufferforclimate.com</span></div>
 </section>
 </main>
 
