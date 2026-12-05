@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Een nieuw jaar — Huize Riad-Okhuijsen</title>
+<meta name="description" content="Tis toch potverdikke nie waar, een blink met de ogen en hops! Een nieuw jaar.">
+<meta property="og:title" content="Een nieuw jaar — Huize Riad-Okhuijsen">
+<meta property="og:description" content="Tis toch potverdikke nie waar, een blink met de ogen en hops! Een nieuw jaar.">
+<meta property="og:url" content="https://sufferforclimate.com/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1c3bd4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231c3bd4'/%3E%3Ctext x='16' y='25' font-family='Arial Narrow,Arial' font-weight='900' font-size='24' text-anchor='middle' fill='%23f3eee3'%3E!%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800;900&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html {
+    /* follows the page at the top of the screen (set by script), so Safari's bars and
+       the bounce areas always match */
+    background-color: #1c3bd4;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    font-family: "Big Shoulders Display", "Arial Narrow", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Each verse is a colour band sized by its own text, with the same field of colour above
+     and below. Everything scales with the width only, so browser toolbars that come and go
+     can never shift it. */
+  .s {
+    --pad: clamp(16px, 2.6vw, 36px);
+    --v: clamp(64px, 11vw, 160px);
+    display: flex; flex-direction: column;
+    padding: var(--v) var(--pad);
+    background: var(--b); color: var(--f);
+    overflow: hidden;
+  }
+  .fit {
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: .86;
+    letter-spacing: -.01em;
+    font-size: 12vw; /* refined by script */
+  }
+  .fit span { display: block; }
+  .fit .o { font-weight: 500; }
+
+  .c1 { --b: #1c3bd4; --f: #f3eee3; }
+  .c2 { --b: #f3eee3; --f: #1c3bd4; }
+  .c3 { --b: #f6c7cc; --f: #6d1222; }
+  .c4 { --b: #6d1222; --f: #f6c7cc; }
+  .c5 { --b: #121212; --f: #f3eee3; }
+
+  .strike { text-decoration: line-through; text-decoration-thickness: .08em; opacity: .55; }
+  .lone {
+    min-height: clamp(280px, 56vw, 560px);
+    justify-content: center;
+  }
+  .lone p {
+    margin: auto;
+    font-family: "Space Mono", ui-monospace, monospace; font-size: 14px;
+  }
+  .end { display: flex; justify-content: flex-end; padding-top: clamp(40px, 8vw, 96px); }
+  .end span { font-family: "Space Mono", monospace; font-size: 11px; text-transform: uppercase; }
+
+  /* lines rise in once as each page comes into view */
+  .fit span, .lone p { transition: none; }
+  .js .fit span, .js .lone p { opacity: 0; transform: translateY(.3em); }
+  .js .in .fit span, .js .in.lone p {
+    opacity: 1; transform: none;
+    transition-property: opacity, transform;
+    transition-duration: .8s;
+    transition-timing-function: cubic-bezier(.2,.7,.2,1);
+    transition-delay: var(--d, 0s);
+  }
+  .js .in .fit .strike { opacity: .55; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .fit span, .js .lone p { opacity: 1; transform: none; transition: none; }
+    .js .fit .strike { opacity: .55; }
+  }
+</style>
+</head>
+<body>
+
+<section class="s c1">
+  <div class="fit"><span>Tis toch potverdikke</span><span>nie waar</span><span class="o">een blink met de ogen</span><span>en hops!</span><span>Een nieuw jaar</span></div>
+</section>
+
+<section class="s c2">
+  <div class="fit"><span>Een korte terugblik,</span><span>weemoed en kwel</span><span class="o">’t ging ons allemaal wat te snel</span><span class="o">Maargoed, melancholie daargelaten</span><span>moeten we eens goed over de toekomst praten</span></div>
+</section>
+
+<section class="s c5">
+  <div class="fit"><span class="o">Want naast energiecrisis</span><span class="strike">wereldoorlog</span><span class="strike">dood en verderf</span><span class="strike">hongersnood</span><span class="strike">nazisme</span><span class="o">is er nog iets anders wat de gemoederen bezighoudt</span><span>iets wat huize Riad-Okhuijsen ernstig benauwd</span></div>
+</section>
+
+<section class="s c4">
+  <div class="fit"><span>De wijn vloeit</span><span>namelijk al een jaar</span><span>minder rijk</span><span class="o">en in alle eerlijkheid dat veroorzaakt alleen maar gezeik</span><span class="o">Problematisch is dit grote gebrek</span><span class="o">Dus dachten wij</span></div>
+</section>
+
+<section class="s c3">
+  <div class="fit"><span class="o">in plaats van de handdoek in de ring,</span><span>de kat</span><span>op het spek!</span></div>
+</section>
+
+<section class="s c1">
+  <div class="fit"><span class="o">Allez, dus een avond om het roer weer eens stevig om te gooien</span><span class="o">waarin Elsje zich weer in haar oude doen kan plooien</span><span class="o">want laten we wel wezen</span><span>ook vóór haar zijn al</span><span>prominenten herrezen</span></div>
+</section>
+
+<section class="s c2">
+  <div class="fit"><span class="o">en tsjonge jonge wat ging het jaar weer rap voorbij</span><span class="o">gelukkig waren jullie er allemaal weer bij</span><span class="o">waren we ook afgelopen jaar zij aan zij</span><span>Dus zijn jullie dit heerlijk</span><span>avondje ook van de partij?</span><span class="o">(in ieder geval ter ondersteuning van mij?)</span></div>
+</section>
+
+<section class="s c5 lone">
+  <p>Oh en Sef is er niet bij</p>
+</section>
+
+<section class="s c4">
+  <div class="fit"><span class="o">en iedereen neemt mee</span><span>een nader af</span><span>te stemmen</span><span>lekkernij</span></div>
+  <div class="end"><span>sufferforclimate.com</span></div>
+</section>
+
+<script>
+(() => {
+  const sections = [...document.querySelectorAll(".s")];
+
+  // Type size depends on the width only. Each verse may be at most about one phone screen
+  // tall (or a landscape-ish block on wide screens); within that, wide screens keep the
+  // composed line breaks filling the width, narrow screens wrap and grow as large as fits.
+  const maxHeight = w => w < 700 ? 1.8 * w : Math.max(0.42 * w, 480);
+  function fitAll() {
+    sections.forEach(s => {
+      const el = s.querySelector(".fit");
+      if (!el) return;
+      const cs = getComputedStyle(s);
+      const w = s.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const h = maxHeight(w);
+      // a) composed line breaks, widest line = full width
+      el.style.whiteSpace = "nowrap"; el.style.width = "max-content"; el.style.fontSize = "100px";
+      const nowrapSize = 100 * w / el.offsetWidth;
+      el.style.fontSize = nowrapSize + "px";
+      const nowrapFits = el.offsetHeight <= h;
+      // b) wrapping: largest size where no word overflows and the block stays under h
+      el.style.whiteSpace = "normal"; el.style.width = "";
+      let lo = 10, hi = 400;
+      for (let i = 0; i < 22; i++) {
+        const mid = (lo + hi) / 2;
+        el.style.fontSize = mid + "px";
+        (el.offsetHeight <= h && el.scrollWidth <= el.clientWidth + 1) ? lo = mid : hi = mid;
+      }
+      // prefer the composed breaks unless wrapping gives clearly bigger type
+      if (nowrapFits && nowrapSize >= lo * 0.72) {
+        el.style.whiteSpace = "nowrap"; el.style.fontSize = nowrapSize + "px";
+      } else {
+        el.style.fontSize = Math.floor(lo * 10) / 10 + "px";
+      }
+    });
+  }
+
+  // Only a width change (rotation, window resize) can change the layout.
+  let lastW = 0;
+  function refit() { if (innerWidth !== lastW) { lastW = innerWidth; fitAll(); } }
+  refit();
+  document.fonts.ready.then(fitAll);
+  addEventListener("resize", refit);
+
+  // Reveal + browser chrome colour per page.
+  sections.forEach(s => s.querySelectorAll(".fit span").forEach((sp, i) => sp.style.setProperty("--d", (i * 0.06) + "s")));
+  const reveal = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); reveal.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  sections.forEach(s => reveal.observe(s));
+
+  // Browser chrome + bounce colour: the page under the top edge, the last page once
+  // you reach the end.
+  const theme = document.querySelector('meta[name="theme-color"]');
+  const colors = sections.map(s => getComputedStyle(s).getPropertyValue("--b").trim());
+  let current = "", queued = false;
+  function paint() {
+    queued = false;
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    let i = sections.length - 1;
+    if (!atEnd) i = Math.max(0, sections.findIndex(s => s.getBoundingClientRect().bottom > 1));
+    if (colors[i] !== current) {
+      current = colors[i];
+      theme.content = current;
+      document.documentElement.style.backgroundColor = current;
+    }
+  }
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(paint); } }, { passive: true });
+  paint();
+  // only hide lines for the reveal once everything above has run
+  document.documentElement.classList.add("js");
+})();
+</script>
+</body>
+</html>
