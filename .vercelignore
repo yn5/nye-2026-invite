@@ -1,0 +1,6 @@
+# Only index.html, og.jpg and fonts/ are served.
+README.md
+tools
+.github
+.claude
+.gitignore

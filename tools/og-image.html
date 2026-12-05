@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<!-- Source of /og.jpg (link preview image). Regenerate with tools/og-image.sh. -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Big Shoulders Display"; src: url("../fonts/big-shoulders-display.woff2") format("woff2"); font-weight: 500 900; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #1c3bd4; color: #f3eee3; }
+  body { padding: 64px 72px; display: flex; flex-direction: column; justify-content: center; }
+  .fit { font-family: "Big Shoulders Display", sans-serif; font-weight: 900; text-transform: uppercase;
+         line-height: .86; letter-spacing: -.01em; white-space: nowrap; width: max-content; }
+  .fit span { display: block; }
+  .fit .o { font-weight: 500; }
+</style>
+</head>
+<body>
+  <div class="fit"><span>Tis toch potverdikke</span><span>nie waar</span><span class="o">een blink met de ogen</span><span>en hops!</span><span>Een nieuw jaar</span></div>
+<script>
+  document.fonts.ready.then(() => {
+    const el = document.querySelector(".fit");
+    el.style.fontSize = "100px";
+    const byWidth = 100 * (1200 - 144) / el.offsetWidth;
+    const byHeight = 100 * (630 - 128) / el.offsetHeight;
+    el.style.fontSize = Math.min(byWidth, byHeight) + "px";
+  });
+</script>
+</body>
+</html>

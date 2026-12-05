@@ -3,20 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow">
 <title>Een nieuw jaar — Huize Riad-Okhuijsen</title>
 <meta name="description" content="Tis toch potverdikke nie waar, een blink met de ogen en hops! Een nieuw jaar.">
 <meta property="og:title" content="Een nieuw jaar — Huize Riad-Okhuijsen">
 <meta property="og:description" content="Tis toch potverdikke nie waar, een blink met de ogen en hops! Een nieuw jaar.">
 <meta property="og:url" content="https://sufferforclimate.com/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:image" content="https://sufferforclimate.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tis toch potverdikke nie waar, een blink met de ogen en hops! Een nieuw jaar">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1c3bd4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231c3bd4'/%3E%3Ctext x='16' y='25' font-family='Arial Narrow,Arial' font-weight='900' font-size='24' text-anchor='middle' fill='%23f3eee3'%3E!%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800;900&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Hide the page until the display font is in and the type is fitted (see the script at
+  // the end), so a font swap can never shift the layout. Fallback: show it after 3 s anyway.
+  document.documentElement.classList.add("js");
+  setTimeout(() => document.documentElement.classList.add("ready"), 3000);
+</script>
 <style>
+  /* Self-hosted Latin subsets of OFL fonts (licenses in /fonts). Big Shoulders Display is
+     variable, limited to the 500–900 weight range. */
+  @font-face {
+    font-family: "Big Shoulders Display";
+    src: url("/fonts/big-shoulders-display.woff2") format("woff2");
+    font-weight: 500 900;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Space Mono";
+    src: url("/fonts/space-mono.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  .js:not(.ready) body { visibility: hidden; }
   html {
     /* follows the page at the top of the screen (set by script), so Safari's bars and
        the bounce areas always match */
@@ -85,6 +110,7 @@
 </style>
 </head>
 <body>
+<main>
 
 <section class="s c1">
   <div class="fit"><span>Tis toch potverdikke</span><span>nie waar</span><span class="o">een blink met de ogen</span><span>en hops!</span><span>Een nieuw jaar</span></div>
@@ -122,6 +148,7 @@
   <div class="fit"><span class="o">en iedereen neemt mee</span><span>een nader af</span><span>te stemmen</span><span>lekkernij</span></div>
   <div class="end"><span>sufferforclimate.com</span></div>
 </section>
+</main>
 
 <script>
 (() => {
@@ -161,18 +188,14 @@
   }
 
   // Only a width change (rotation, window resize) can change the layout.
-  let lastW = 0;
-  function refit() { if (innerWidth !== lastW) { lastW = innerWidth; fitAll(); } }
-  refit();
-  document.fonts.ready.then(fitAll);
-  addEventListener("resize", refit);
+  let lastW = innerWidth;
+  addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = innerWidth; fitAll(); } });
 
-  // Reveal + browser chrome colour per page.
+  // Lines rise in as each page comes into view.
   sections.forEach(s => s.querySelectorAll(".fit span").forEach((sp, i) => sp.style.setProperty("--d", (i * 0.06) + "s")));
   const reveal = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("in"); reveal.unobserve(e.target); }
   }), { threshold: 0.15 });
-  sections.forEach(s => reveal.observe(s));
 
   // Browser chrome + bounce colour: the page under the top edge, the last page once
   // you reach the end.
@@ -192,8 +215,19 @@
   }
   addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(paint); } }, { passive: true });
   paint();
-  // only hide lines for the reveal once everything above has run
-  document.documentElement.classList.add("js");
+
+  // Fit once the display font has loaded, then show the page. If the font is slow, show it
+  // with the fallback after 2.5 s and refit when the font arrives.
+  let shown = false;
+  function show() {
+    fitAll();
+    if (shown) return;
+    shown = true;
+    document.documentElement.classList.add("ready");
+    sections.forEach(s => reveal.observe(s));
+  }
+  document.fonts.load('900 1em "Big Shoulders Display"').then(show, show);
+  setTimeout(() => { if (!shown) show(); }, 2500);
 })();
 </script>
 </body>
